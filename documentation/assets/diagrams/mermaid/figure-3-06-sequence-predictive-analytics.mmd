@@ -1,0 +1,49 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "actorBkg": "#ffffff",
+    "actorBorder": "#4d6fb8",
+    "actorTextColor": "#2f3152",
+    "signalColor": "#40455d",
+    "signalTextColor": "#2f3152",
+    "labelBoxBkgColor": "#eef4ff",
+    "labelBoxBorderColor": "#8fa4d6",
+    "labelTextColor": "#2f3152",
+    "noteBkgColor": "#f8fbff",
+    "noteBorderColor": "#c7d3f0",
+    "sequenceNumberColor": "#2f3152",
+    "fontFamily": "Arial, Helvetica, sans-serif"
+  }
+}}%%
+sequenceDiagram
+    autonumber
+    actor PublicHealth as "Public Health Official"
+    participant WebPortal as "Web Portal"
+    participant Analytics as "Analytics Service"
+    participant ML as "Risk Scoring Service"
+    participant Weather as "Weather API (External)"
+    participant CentralDB as "Central Database"
+
+    Note over PublicHealth,CentralDB: FR14-FR17: Outbreak Prediction and Visualization
+    PublicHealth->>WebPortal: Request outbreak risk map (region: Somali)
+    WebPortal->>Analytics: GET /api/v1/prediction/risk-scores/
+    par Data aggregation
+      Analytics->>CentralDB: Fetch health data (coverage, zero-dose)
+      CentralDB-->>Analytics: Health dataset
+      Analytics->>Weather: Fetch rainfall and temperature data (last 30 days)
+      Weather-->>Analytics: Weather dataset
+    end
+    Analytics->>ML: Compute risk scores (health + weather context)
+    rect rgb(255, 248, 180)
+    ML->>ML: Apply heuristic-v1 scoring
+    ML->>ML: Store outbreak_risk_scores rows
+    alt Risk score exceeds threshold
+      ML->>ML: Tag region as "High Risk"
+    else Reporting gap detected
+      ML->>ML: Tag region as "Silent District"
+    end
+    end
+    ML-->>Analytics: Return risk score rows
+    Analytics-->>WebPortal: Risk score data
+    WebPortal->>WebPortal: Render risk indicators
+    WebPortal-->>PublicHealth: Display interactive map

@@ -1,0 +1,53 @@
+{
+  "allBrowserChecksPassed": true,
+  "resultCount": 5,
+  "blockingConsoleErrorCount": 0,
+  "blockingErrors": [],
+  "results": [
+    {
+      "check": "backend docs render",
+      "ok": true,
+      "url": "http://127.0.0.1:8000/api/docs/",
+      "title": "NVOMS API",
+      "navError": null,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-1/backend-docs.png",
+      "consoleErrors": []
+    },
+    {
+      "check": "login render desktop",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "title": "NVOMS Frontend Workspace",
+      "navError": null,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-1/frontend-login-desktop.png",
+      "consoleErrors": []
+    },
+    {
+      "check": "login refresh",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "reloadError": null,
+      "consoleErrors": []
+    },
+    {
+      "check": "logged-out root redirect",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "title": "NVOMS Frontend Workspace",
+      "navError": null,
+      "consoleErrors": []
+    },
+    {
+      "check": "login mobile usable",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "title": "NVOMS Frontend Workspace",
+      "navError": null,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-1/frontend-login-mobile.png",
+      "emailCount": 1,
+      "passwordCount": 1,
+      "buttonCount": 1,
+      "consoleErrors": []
+    }
+  ]
+}

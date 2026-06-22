@@ -1,0 +1,45 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "actorBkg": "#ffffff",
+    "actorBorder": "#4d6fb8",
+    "actorTextColor": "#2f3152",
+    "signalColor": "#40455d",
+    "signalTextColor": "#2f3152",
+    "labelBoxBkgColor": "#eef4ff",
+    "labelBoxBorderColor": "#8fa4d6",
+    "labelTextColor": "#2f3152",
+    "noteBkgColor": "#f8fbff",
+    "noteBorderColor": "#c7d3f0",
+    "sequenceNumberColor": "#2f3152",
+    "fontFamily": "Arial, Helvetica, sans-serif"
+  }
+}}%%
+sequenceDiagram
+    autonumber
+    actor HealthWorker as "Health Worker"
+    participant WebPortal as "Web Portal"
+    participant Registration as "Registration Service"
+    participant UID as "UID Generator"
+    participant CentralDB as "Central Database"
+
+    Note over HealthWorker,CentralDB: FR4-FR6: Core Registry and UID Generation
+    HealthWorker->>WebPortal: Submit registration (patient + caregiver)
+    WebPortal->>WebPortal: Validate required fields
+    WebPortal->>Registration: POST /patients/register
+    Registration->>CentralDB: Check for duplicate patient records
+    CentralDB-->>Registration: No matching record found
+    par Generate UID and prepare record
+      Registration->>UID: Request unique ID (e.g. ETH-1001)
+      UID-->>Registration: Return UID
+      Registration->>Registration: Prepare standardized patient record
+    end
+    Registration->>CentralDB: Begin transaction
+    Registration->>CentralDB: Insert caregiver entity
+    Registration->>CentralDB: Insert patient entity (linked)
+    Registration->>CentralDB: Commit transaction
+    CentralDB-->>Registration: Registration committed
+    Registration->>CentralDB: Initialize empty vaccination history
+    CentralDB-->>Registration: History created
+    Registration-->>WebPortal: Registration successful
+    WebPortal-->>HealthWorker: Display patient dashboard

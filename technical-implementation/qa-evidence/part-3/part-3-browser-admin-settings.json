@@ -1,0 +1,236 @@
+{
+  "status": "accepted",
+  "runId": "mpqyt4po",
+  "qaData": {
+    "user": {
+      "fullName": "QA Part 3 User mpqyt4po",
+      "email": "qa-part3-mpqyt4po@nvoms.local",
+      "password": "DemoPass123!"
+    },
+    "role": {
+      "code": "QA_PART3_MPQYT4PO",
+      "name": "QA Part 3 Role mpqyt4po",
+      "description": "Created by Part 3 browser QA."
+    },
+    "facility": {
+      "code": "QA-P3-MPQYT4PO",
+      "name": "QA Part 3 Facility mpqyt4po"
+    }
+  },
+  "passed": 24,
+  "failed": 0,
+  "defectIds": [],
+  "observations": [
+    {
+      "id": "P3-OBS-001",
+      "description": "Admin Console has backend role assignment support but no visible row-level role-change control.",
+      "rowSelectCount": 1
+    },
+    {
+      "id": "P3-OBS-002",
+      "description": "Admin Console role deletion is not exposed in the UI; backend correctly blocks deleting assigned roles.",
+      "attemptedRole": "ADMIN"
+    }
+  ],
+  "consoleErrorCount": 0,
+  "httpErrorCount": 0,
+  "httpErrors": [],
+  "results": [
+    {
+      "id": "P3-001",
+      "description": "Admin console renders users, facilities, roles, geography, and audit sections",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/admin",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-001-admin-console.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P3-002A",
+      "description": "Search users by email returns matching account",
+      "ok": true,
+      "search": "admin@nvoms.local"
+    },
+    {
+      "id": "P3-002B",
+      "description": "Search users by role returns matching account",
+      "ok": true,
+      "search": "Health Worker"
+    },
+    {
+      "id": "P3-002C",
+      "description": "Search users with no matches shows clear empty state",
+      "ok": true,
+      "search": "no-user-mpqyt4po",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-002-empty-search.png"
+    },
+    {
+      "id": "P3-003",
+      "description": "Create valid user succeeds and user appears",
+      "ok": true,
+      "status": 201,
+      "createdUserId": "43f13fca-c90c-49c8-8a39-55581b735c63",
+      "email": "qa-part3-mpqyt4po@nvoms.local",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-003-create-user.png"
+    },
+    {
+      "id": "P3-003B",
+      "description": "Created user persists after refresh",
+      "ok": true,
+      "email": "qa-part3-mpqyt4po@nvoms.local"
+    },
+    {
+      "id": "P3-004",
+      "description": "Duplicate user creation is rejected without creating another row",
+      "ok": true,
+      "status": 400,
+      "responsePreview": "{\"errorCode\":\"VALIDATION_ERROR\",\"message\":\"Validation error.\",\"details\":{\"email\":[\"A user with this email already exists.\"]}}",
+      "rowsWithEmail": 1,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-004-duplicate-user-error.png"
+    },
+    {
+      "id": "P3-005",
+      "description": "Change test user status and verify it persists after refresh",
+      "ok": true,
+      "expected": "suspended",
+      "actual": "suspended",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-005-status-persists.png"
+    },
+    {
+      "id": "P3-006",
+      "description": "Assign role through backend endpoint and verify Admin Console reflects new role",
+      "ok": true,
+      "status": 200,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-006-role-assigned-api-visible.png",
+      "note": "The current UI table exposes a status select but no direct role assignment control."
+    },
+    {
+      "id": "P3-007",
+      "description": "Create role through Admin Console and verify it appears",
+      "ok": true,
+      "status": 201,
+      "roleCode": "QA_PART3_MPQYT4PO",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-007-create-role.png"
+    },
+    {
+      "id": "P3-008",
+      "description": "Deleting a role assigned to users is blocked",
+      "ok": true,
+      "status": 409,
+      "body": {
+        "errorCode": "CONFLICT",
+        "message": "Role is assigned to users and cannot be deleted."
+      },
+      "note": "Role deletion is verified through backend API because the current Admin Console does not expose a delete role button."
+    },
+    {
+      "id": "P3-009",
+      "description": "Create facility and verify it persists after refresh",
+      "ok": true,
+      "status": 201,
+      "facilityCode": "QA-P3-MPQYT4PO",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-009-create-facility.png"
+    },
+    {
+      "id": "P3-010",
+      "description": "Invalid facility form with missing required fields is blocked",
+      "ok": true,
+      "facilityCodeValidation": "Please fill out this field.",
+      "facilityNameValidation": "Please fill out this field.",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-010-invalid-facility-validation.png"
+    },
+    {
+      "id": "P3-001B",
+      "description": "Geography tab renders imported administrative units",
+      "ok": true,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-001-geography-tab.png"
+    },
+    {
+      "id": "P3-001C",
+      "description": "Audit tab renders audit table or empty state",
+      "ok": true,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-001-audit-tab.png"
+    },
+    {
+      "id": "P3-011",
+      "description": "System settings render admin readiness and API status cards",
+      "ok": true,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-011-settings.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P3-016A",
+      "description": "System settings do not expose raw secrets or credentials",
+      "ok": true,
+      "leaks": [],
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-011-settings.png"
+    },
+    {
+      "id": "P3-012",
+      "description": "Interoperability page renders DHIS2 and FHIR sections",
+      "ok": true,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-012-interoperability.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P3-016B",
+      "description": "Interoperability page does not expose raw secrets or credentials",
+      "ok": true,
+      "leaks": [],
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-012-interoperability.png"
+    },
+    {
+      "id": "P3-013",
+      "description": "DHIS2 sync action is accepted or shows clear result state",
+      "ok": true,
+      "status": 202,
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-013-dhis2-sync.png"
+    },
+    {
+      "id": "P3-014",
+      "description": "FHIR read resources return valid resource types for PHO token",
+      "ok": true,
+      "patient": {
+        "status": 200,
+        "resourceType": "Patient"
+      },
+      "immunization": {
+        "status": 200,
+        "resourceType": "Immunization"
+      },
+      "observation": {
+        "status": 200,
+        "resourceType": "Observation"
+      }
+    },
+    {
+      "id": "P3-015A",
+      "description": "Health worker direct /admin is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-015a-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P3-015B",
+      "description": "Health worker direct /settings is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-015b-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P3-015C",
+      "description": "Health worker direct /settings/interoperability is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-3/p3-015c-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    }
+  ]
+}

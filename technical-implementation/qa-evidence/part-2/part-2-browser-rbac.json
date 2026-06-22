@@ -1,0 +1,349 @@
+{
+  "status": "accepted",
+  "passed": 28,
+  "failed": 0,
+  "defectIds": [],
+  "consoleErrorCount": 2,
+  "httpErrorCount": 0,
+  "httpErrors": [],
+  "results": [
+    {
+      "id": "P2-010",
+      "description": "Logged out /patients redirects to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-010-logged-out-patients-redirect.png",
+      "consoleErrors": []
+    },
+    {
+      "id": "P2-UX-001",
+      "description": "Password visibility toggle changes input type and restores masking",
+      "ok": true,
+      "before": "password",
+      "afterShow": "text",
+      "afterHide": "password",
+      "consoleErrors": []
+    },
+    {
+      "id": "P2-UX-002",
+      "description": "Keyboard tab order reaches login form controls",
+      "ok": true,
+      "focusSequence": [
+        "name@facility.gov.et",
+        "Forgot password?",
+        "Enter your password",
+        "Show password",
+        "INPUT",
+        "Sign In",
+        "BODY",
+        "name@facility.gov.et"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P2-UX-003",
+      "description": "Login button enters disabled loading state during submit",
+      "ok": true,
+      "disabledDuringSubmit": true
+    },
+    {
+      "id": "P2-006A",
+      "description": "Wrong password for real account shows neutral error",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-006-invalid-existing-account.png",
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "page": "P2-006A"
+        }
+      ]
+    },
+    {
+      "id": "P2-006B",
+      "description": "Wrong password for unknown account shows the same neutral error",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-006-invalid-unknown-account.png",
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "page": "P2-006B"
+        }
+      ]
+    },
+    {
+      "id": "P2-001",
+      "description": "Admin can log in and sees role-appropriate dashboard/nav",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-login-admin.png",
+      "expectedRoleText": "ADMIN",
+      "expectedVisible": [
+        "Admin User",
+        "Admin Console",
+        "System Settings",
+        "Interoperability",
+        "Patients",
+        "Public Health Hub",
+        "Reports"
+      ],
+      "expectedHidden": [
+        "Offline Queue",
+        "My Vaccination Card"
+      ],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-008",
+      "description": "Refresh after login rehydrates session and stays authenticated",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-008-admin-refresh-session.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-007A",
+      "description": "Admin logout clears session and returns to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-007-admin-logout.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-002",
+      "description": "Health Worker can log in and sees role-appropriate dashboard/nav",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-login-hw.png",
+      "expectedRoleText": "HEALTH_WORKER",
+      "expectedVisible": [
+        "Health Worker",
+        "Today",
+        "Patients",
+        "Immunizations",
+        "Case Reports",
+        "Offline Queue"
+      ],
+      "expectedHidden": [
+        "Admin Console",
+        "System Settings",
+        "Public Health Hub",
+        "My Vaccination Card"
+      ],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-011",
+      "description": "Health worker direct /admin is blocked or redirected without admin data",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-011-health-worker-admin-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-007B",
+      "description": "Health worker logout returns to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-003",
+      "description": "Public Health Official can log in and sees role-appropriate dashboard/nav",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-login-pho.png",
+      "expectedRoleText": "PUBLIC_HEALTH_OFFICIAL",
+      "expectedVisible": [
+        "Public Health Officer",
+        "Dashboard",
+        "Public Health Hub",
+        "Case Reports",
+        "Reports",
+        "Notifications"
+      ],
+      "expectedHidden": [
+        "Admin Console",
+        "System Settings",
+        "Offline Queue",
+        "My Vaccination Card",
+        "Immunizations"
+      ],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-012",
+      "description": "PHO direct /patients/new is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-012-pho-patient-new-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-007C",
+      "description": "PHO logout returns to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-004",
+      "description": "Patient can log in and sees role-appropriate dashboard/nav",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-login-patient.png",
+      "expectedRoleText": "PATIENT",
+      "expectedVisible": [
+        "Test Patient",
+        "My Vaccination Card",
+        "QR ID",
+        "Upcoming Doses",
+        "Alerts"
+      ],
+      "expectedHidden": [
+        "Admin Console",
+        "Offline Queue",
+        "Public Health Hub"
+      ],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-004B",
+      "description": "Patient self-service page is visible",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/self-service",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-004-patient-self-service.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-013A",
+      "description": "Patient direct /reports is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-013-patient-reports-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-013B",
+      "description": "Patient direct /admin is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-013-patient-admin-blocked.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-013C",
+      "description": "Patient direct /public-health is blocked or redirected",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-013-patient-public-health-check.png",
+      "visibleStaffSignals": [],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-007D",
+      "description": "Patient logout returns to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-005",
+      "description": "Caregiver can log in and sees role-appropriate dashboard/nav",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-login-caregiver.png",
+      "expectedRoleText": "CAREGIVER",
+      "expectedVisible": [
+        "Demo Caregiver",
+        "My Vaccination Card",
+        "QR ID",
+        "Upcoming Doses",
+        "Alerts"
+      ],
+      "expectedHidden": [
+        "Admin Console",
+        "Offline Queue",
+        "Public Health Hub"
+      ],
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-005B",
+      "description": "Caregiver self-service context is visible",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/self-service",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-005-caregiver-self-service.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-014",
+      "description": "Caregiver direct unrelated patient detail page is blocked and does not leak patient data",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-014-caregiver-unrelated-patient-blocked.png",
+      "knownPatientId": "0003c2c1-f22f-4195-9441-96ede3ea7ce6",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-007E",
+      "description": "Caregiver logout clears session and returns to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-009A",
+      "description": "After sign-out clears the app session, protected route redirects safely to /login",
+      "ok": true,
+      "url": "http://127.0.0.1:3000/login",
+      "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-2/p2-009-cleared-session-redirect.png",
+      "consoleErrors": [],
+      "httpErrors": []
+    },
+    {
+      "id": "P2-015",
+      "description": "Non-admin token calling admin users API receives 403",
+      "ok": true,
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "PERMISSION_DENIED",
+          "message": "You do not have permission to access this resource."
+        }
+      }
+    },
+    {
+      "id": "P2-009B",
+      "description": "Invalid token API request receives 401 instead of data",
+      "ok": true,
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "Authentication credentials were not provided or are invalid."
+        }
+      }
+    }
+  ]
+}

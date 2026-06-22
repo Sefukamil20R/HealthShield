@@ -1,0 +1,8 @@
+{
+  "check": "invalid login controlled error",
+  "ok": true,
+  "url": "http://127.0.0.1:3000/login",
+  "expectedMessage": "The email or password is incorrect.",
+  "consoleErrors": [],
+  "screenshot": "/Users/tikursew/Documents/Final Year/technical-implementation/qa-evidence/part-1/frontend-login-invalid-attempt.png"
+}

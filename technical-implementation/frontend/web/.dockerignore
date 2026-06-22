@@ -1,0 +1,10 @@
+.next/
+node_modules/
+test-results/
+playwright-report/
+demo-videos/
+tsconfig.tsbuildinfo
+.env
+.env.*
+.DS_Store
+

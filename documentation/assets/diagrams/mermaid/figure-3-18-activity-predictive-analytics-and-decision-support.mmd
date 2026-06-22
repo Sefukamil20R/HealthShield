@@ -1,0 +1,30 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#ffffff",
+    "primaryBorderColor": "#5a6278",
+    "primaryTextColor": "#2f3152",
+    "secondaryColor": "#f8fbff",
+    "tertiaryColor": "#eef4ff",
+    "lineColor": "#40455d",
+    "fontFamily": "Arial, Helvetica, sans-serif"
+  },
+  "flowchart": {
+    "curve": "linear",
+    "nodeSpacing": 34,
+    "rankSpacing": 50,
+    "htmlLabels": true
+  }
+}}%%
+flowchart TD
+    start([Start]) --> collect["System collects vaccination, demographic, and environmental data"]
+    finish([End])
+    collect --> weather["System ingests weather data<br/>rainfall and temperature"]
+    weather --> cluster["System applies spatial clustering to detect high-risk or high-dropout areas"]
+    cluster --> models["System executes outbreak prediction models"]
+    models --> risk{"Outbreak risk is detected?"}
+    risk -- Yes --> high["System identifies high-risk areas and silent districts"]
+    high --> viz["System generates dashboards and risk maps"]
+    viz --> alerts["System issues decision-support alerts to public health officials"] --> finish
+    risk -- No --> monitoring["System continues routine monitoring"]
+    monitoring --> log["System logs the result for ongoing analysis"] --> finish
